@@ -34,6 +34,13 @@ useHead({
             >
                 <Icon class="size-5" name="mdi:telegram" />
             </a>
+            <div class="border-r border-r-neutral-700 shrink-0 h-8" />
+            <p class="leading-4 shrink-0 flex items-center gap-2">
+                {{ $t("0rwx") }}
+                <a target="_blank" href="https://0rwx.com">
+                    <img src="https://img.shields.io/badge/AI-ZERO-grey?style=flat&logoSize=auto&labelColor=13171f" alt="AI:0">
+                </a>
+            </p>
         </div>
     </div>
 </template>
