@@ -27,7 +27,7 @@ onMounted(() => {
     setTimeout(() => portraitDuration.value = 1, portraitDuration.value * 1000 / 2)
 });
 
-const VACATION = true;
+const VACATION = false;
 </script>
 
 <template>
@@ -82,7 +82,7 @@ const VACATION = true;
                     </NuxtLink>
                     <NuxtLink v-else :to="$t('hero.statusTag.href')">
                         <Tag
-                            class="border border-[#FFDD2F] transition-colors duration-300 delay-300"
+                            class="border border-[#2958F0] transition-colors duration-300 delay-300"
                             :style="{
                                 '--tw-border-opacity': activateAnimations
                                     ? '1'
