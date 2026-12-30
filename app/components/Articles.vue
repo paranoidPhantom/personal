@@ -21,6 +21,35 @@ const { data: articles } = useAsyncData(
 );
 
 const hoverState = ref<Record<string, boolean>>({});
+const patternVisible = ref<Record<string, boolean>>({});
+const hideTimers = new Map<string, ReturnType<typeof setTimeout>>();
+
+const showPattern = (id: string) => {
+    const timer = hideTimers.get(id);
+    if (timer) clearTimeout(timer);
+
+    patternVisible.value[id] = true;
+    hoverState.value[id] = true;
+};
+
+const hidePattern = (id: string) => {
+    hoverState.value[id] = false;
+
+    const timer = hideTimers.get(id);
+    if (timer) clearTimeout(timer);
+
+    hideTimers.set(
+        id,
+        setTimeout(() => {
+            patternVisible.value[id] = false;
+            hideTimers.delete(id);
+        }, 1000)
+    );
+};
+
+onBeforeUnmount(() => {
+    for (const timer of hideTimers.values()) clearTimeout(timer);
+});
 </script>
 
 <template>
@@ -29,14 +58,15 @@ const hoverState = ref<Record<string, boolean>>({});
             v-for="(item, idx) in articles"
             :key="item.id"
             :to="item.path"
-            class="border border-neutral-800 flex flex-col md:flex-row justify-between md:items-center gap-4 relative overflow-hidden py-4 px-8 rounded-2xl item !no-underline"
-            @mouseenter="hoverState[item.id] = true"
-            @mouseleave="hoverState[item.id] = false"
+            class="border border-neutral-800 flex flex-col md:flex-row justify-between md:items-center gap-4 relative overflow-clip py-4 px-8 rounded-2xl item !no-underline"
+            @mouseenter="showPattern(item.id)"
+            @mouseleave="hidePattern(item.id)"
         >
             <SvgAnimator
+                v-show="patternVisible[item.id]"
                 classes="absolute aspect-1"
                 :animate="hoverState[item.id] ? 0 : 100"
-                :duration="2"
+                :duration="1"
                 :svg="PatternSvg"
                 :path-length="7000"
                 width="100%"
